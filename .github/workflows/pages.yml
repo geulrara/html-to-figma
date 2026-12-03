@@ -24,7 +24,7 @@ jobs:
           install -D -m 0644 -t _site index.html guide.html
           install -D -m 0644 -t _site/css css/common.css css/guide.css
           install -D -m 0644 -t _site/js js/guide.js
-          install -D -m 0644 -t _site/img img/logo.svg
+          install -D -m 0644 -t _site/img img/logo.svg img/logo_symbol.png
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
