@@ -7,6 +7,10 @@
   <title>HTML to Figma · 사용 가이드</title>
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/guide.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="js/guide.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#guide">가이드 본문으로 이동</a>
@@ -19,6 +23,7 @@
       <h1 id="guide-title">웹 화면을 가져와 Figma에서 편집하세요</h1>
       <p>파일, 코드 또는 공개 웹페이지 주소를 가져옵니다. 렌더링을 확인한 뒤 편집 가능한 Figma 레이어로 삽입하세요.</p>
     </header>
+    <div class="contents-start" aria-hidden="true"></div>
     <nav class="contents" aria-label="가이드 목차">
       <a href="#setup">시작하기</a>
       <a href="#source">소스 입력</a>
@@ -141,8 +146,9 @@
         </details>
       </section>
 
-    <footer class="guide-footer"><a href="#top">맨 위로 이동 ↑</a></footer>
+    <footer class="guide-footer">Copyright © 2026 소중한네시간. All rights reserved.</footer>
   </main>
+  <a class="back-to-top" href="#top" aria-label="맨 위로 이동">↑</a>
   <script>
     const copyStatus = document.getElementById('copy-status');
     document.querySelectorAll('[data-copy]').forEach(button => {
