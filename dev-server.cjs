@@ -3,8 +3,9 @@ const http = require('node:http');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 
-const pages = new Set(['ui.html', 'preview.html']);
-const styles = new Set(['common.css', 'ui.css', 'preview.css']);
+const pages = new Set(['index.html', 'guide.html', 'ui.html']);
+const styles = new Set(['common.css', 'ui.css', 'guide.css']);
+const port = Number(process.env.PORT || process.argv[2] || 5000);
 const logoPath = 'img/logo.svg';
 const contentTypes = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml' };
 const clients = new Set();
@@ -54,7 +55,7 @@ const server = http.createServer(async (request, response) => {
     return;
   }
 
-  const file = pathname === '/' ? 'ui.html' : pathname.slice(1);
+  const file = pathname === '/' ? 'guide.html' : pathname.slice(1);
   const isPage = pages.has(file);
   const isStyle = file.startsWith('css/') && styles.has(file.slice(4));
   if (!isPage && !isStyle && file !== logoPath) {
@@ -90,16 +91,18 @@ server.on('error', error => {
   process.exitCode = 1;
 });
 
-server.listen(5000, '127.0.0.1', () => {
+server.listen(port, '127.0.0.1', () => {
   fs.watch(__dirname, (_, file) => {
     if (!file || pages.has(file)) scheduleReload();
   });
   fs.watch(path.join(__dirname, 'css'), (_, file) => {
     if (!file || styles.has(file)) scheduleReload();
   });
-  fs.watch(path.join(__dirname, 'img'), (_, file) => {
-    if (!file || file === 'logo.svg') scheduleReload();
-  });
-  console.log('http://127.0.0.1:5000/ui.html');
-  console.log('http://127.0.0.1:5000/preview.html');
+  if (fs.existsSync(path.join(__dirname, 'img'))) {
+    fs.watch(path.join(__dirname, 'img'), (_, file) => {
+      if (!file || file === 'logo.svg') scheduleReload();
+    });
+  }
+  console.log('http://127.0.0.1:' + server.address().port + '/ui.html');
+  console.log('http://127.0.0.1:' + server.address().port + '/guide.html');
 });

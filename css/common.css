@@ -1,13 +1,22 @@
 :root {
-  --ink: #333;
-  --muted: #6b6b6b;
-  --line: #e5e5e5;
+  --ink: #182737;
+  --muted: #536477;
+  --line: #dce5ee;
   --surface: #fff;
-  --soft: #f5f5f5;
-  --subtle: #f7f7f7;
+  --soft: #f0f5fa;
+  --subtle: #f7f9fc;
   --accent: #0d99ff;
-  --action: #0876c9;
-  --action-hover: #065f9f;
+  --action: #0969aa;
+  --action-hover: #075488;
+  --accent-soft: #e9f4ff;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --card-radius: 12px;
+  --motion-fast: 160ms;
+  --motion-enter: 360ms;
+  --motion-ease: cubic-bezier(.2, .7, .2, 1);
   --text-size: 12px;
   --text-small: 11px;
   --text-caption: 10px;
@@ -22,6 +31,7 @@
 body { margin: 0; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
+
 input[type="checkbox"] {
   flex: 0 0 16px;
   width: 16px;
@@ -81,10 +91,14 @@ input[type="checkbox"] {
 }
 
 .brand__mark {
-  flex: none;
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
 }
 
 .form-control, .control-button {
+  transition: background-color var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
   min-width: 0;
   max-width: 100%;
   border: 1px solid var(--figma-color-border, #ddd);
@@ -98,6 +112,41 @@ input[type="checkbox"] {
   width: 100%;
   height: var(--field-height);
   padding-inline: 9px;
+}
+
+select.form-control {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-inline-end: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='m3 4.5 3 3 3-3' stroke='%23777' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
+}
+
+@media (forced-colors: active) {
+  select.form-control {
+    appearance: auto;
+    -webkit-appearance: auto;
+    padding-inline-end: 9px;
+    background-image: none;
+  }
+}
+
+textarea.form-control {
+  display: block;
+  width: 100%;
+  min-height: 155px;
+  padding: 11px;
+  resize: vertical;
+  font: var(--text-small)/1.55 "SFMono-Regular", Consolas, monospace;
+  tab-size: 2;
+}
+
+.form-control::placeholder {
+  color: var(--figma-color-text-tertiary, var(--muted));
+  opacity: 1;
 }
 
 .form-control:not(:disabled, [readonly], :focus-visible):hover {
@@ -130,12 +179,11 @@ input[type="checkbox"] {
 .control-button--primary {
   border-color: var(--action);
   background-color: var(--action);
-  color: #fff;
+  color: var(--surface);
 }
 .control-button--primary:not(:disabled):hover {
   border-color: var(--action-hover);
   background-color: var(--action-hover);
-  color: #fff;
 }
 
 .segment-list {
@@ -162,5 +210,8 @@ input[type="checkbox"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { scroll-behavior: auto !important; transition: none !important; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
 }

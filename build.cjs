@@ -1,6 +1,5 @@
 const fs = require('node:fs');
 const { randomUUID } = require('node:crypto');
-const ts = require('typescript');
 
 const read = name => fs.readFileSync(name, 'utf8');
 
@@ -18,10 +17,19 @@ if (!bundledUi.includes(logoSource)) throw new Error(`ui.html must reference ${l
 const logo = fs.readFileSync(logoPath).toString('base64');
 bundledUi = bundledUi.replace(logoSource, () => 'src="data:image/svg+xml;base64,' + logo + '"');
 
-const { outputText } = ts.transpileModule(read('code.ts'), {
-  compilerOptions: { target: ts.ScriptTarget.ES2017, module: ts.ModuleKind.None, alwaysStrict: true }
-});
-const plugin = outputText.replace(/\b__html__\b/g, () => JSON.stringify(bundledUi));
+let plugin;
+if (process.argv.includes('--ui-only')) {
+  const compiled = read('code.js');
+  const bundledArgument = /(figma\.showUI\()"(?:[^"\\]|\\[\s\S])*"/;
+  if (!bundledArgument.test(compiled)) throw new Error('Run the full build to generate the bundled plugin.');
+  plugin = compiled.replace(bundledArgument, (_match, opening) => opening + JSON.stringify(bundledUi));
+} else {
+  const ts = require('typescript');
+  const { outputText } = ts.transpileModule(read('code.ts'), {
+    compilerOptions: { target: ts.ScriptTarget.ES2017, module: ts.ModuleKind.None, alwaysStrict: true }
+  });
+  plugin = outputText.replace(/\b__html__\b/g, () => JSON.stringify(bundledUi));
+}
 const stagedOutput = '.code-' + randomUUID() + '.tmp';
 try {
   fs.writeFileSync(stagedOutput, plugin);

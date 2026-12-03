@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "node build.cjs",
-    "dev": "node serve.cjs",
+    "dev": "node dev-server.cjs 5000",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
