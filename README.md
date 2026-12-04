@@ -17,7 +17,8 @@ html-to-figma/
 ├── eslint.config.js
 ├── manifest.json
 ├── package.json
-├── guide.html
+├── guide/
+│   └── index.html
 ├── history.html
 ├── README.md
 ├── dev-server.cjs
@@ -28,7 +29,7 @@ html-to-figma/
 ## 설치 및 실행
 
 1. ZIP을 풀고 Figma Desktop → Plugins → Development → Import plugin from manifest에서 이 폴더의 `manifest.json`을 등록합니다.
-2. 소스를 바꾸어 빌드하려면 `npm install`, `npm run typecheck`, `npm run build`를 실행합니다. 빌드 결과인 `code.js`에는 `ui.html`, `css/common.css`, `css/ui.css`가 포함됩니다. 사용 가이드인 `guide.html`은 `css/common.css`와 `css/guide.css`를 불러옵니다.
+2. 소스를 바꾸어 빌드하려면 `npm install`, `npm run typecheck`, `npm run build`를 실행합니다. 빌드 결과인 `code.js`에는 `ui.html`, `css/common.css`, `css/ui.css`가 포함됩니다. 사용 가이드인 `guide/index.html`은 `css/common.css`와 `css/guide.css`를 불러옵니다.
 3. File 탭에서 HTML/CSS/JS/JSON과 이미지 파일을 선택하거나, Edit에서 작성하거나, Link에서 CORS 허용 URL을 불러옵니다.
 4. **Link 가져오기**는 HTML/CSS와 함께 실행 가능한 외부 JS 및 인라인 JS를 가져옵니다. JS는 `sandbox="allow-scripts"`인 별도 iframe에서 실행되며, 페이지의 JSON API `fetch()`와 기본 XHR `GET`은 부모 UI에서 CORS 허용을 받은 뒤 응답을 전달합니다. Figma Main Sandbox에서 외부 JavaScript를 실행하지 않습니다.
 5. **Edit / File**에서 직접 작성하거나 업로드한 JS도 자동 실행됩니다. JSON 에디터 데이터는 `window.pageData` / `window.jsonData`로 노출됩니다. JS가 `fetch("./data/projects.json")`처럼 파일명을 참조하면 동일 이름의 JSON 업로드 파일이 우선 사용됩니다.
@@ -39,7 +40,7 @@ html-to-figma/
 
 ## 로컬 미리보기
 
-`npm run dev`(Windows PowerShell에서는 `npm.cmd run dev`)를 실행한 뒤 [플러그인 UI](http://127.0.0.1:5000/ui.html), [사용 가이드](http://127.0.0.1:5000/guide.html) 또는 [버전 히스토리](http://127.0.0.1:5000/history.html)를 엽니다. HTML이나 `css/`의 스타일시트를 저장하면 열어 둔 페이지가 자동으로 새로고침됩니다.
+`npm run dev`(Windows PowerShell에서는 `npm.cmd run dev`)를 실행한 뒤 [플러그인 UI](http://127.0.0.1:5000/ui.html), [사용 가이드](http://127.0.0.1:5000/guide/) 또는 [버전 히스토리](http://127.0.0.1:5000/history.html)를 엽니다. HTML이나 `css/`의 스타일시트를 저장하면 열어 둔 페이지가 자동으로 새로고침됩니다.
 
 ## 버전 히스토리 작성 기준
 
@@ -48,7 +49,7 @@ html-to-figma/
 
 ## GitHub Pages
 
-`geulrara/html-to-figma`의 `main` 브랜치에 푸시하면 사용 가이드와 버전 히스토리가 배포됩니다. Pages에는 가이드 진입점과 본문, `history.html`, 가이드용 스타일시트 2개, 브랜드 로고 `img/logo.svg`가 포함됩니다. [배포된 사용 가이드](https://geulrara.github.io/html-to-figma/) · [버전 히스토리](https://geulrara.github.io/html-to-figma/history.html)
+`geulrara/html-to-figma`의 `main` 브랜치에 푸시하면 사용 가이드와 버전 히스토리가 배포됩니다. Pages에는 가이드 진입점과 본문, `history.html`, 가이드용 스타일시트 2개, 브랜드 로고 `img/logo.svg`가 포함됩니다. [배포된 사용 가이드](https://geulrara.github.io/html-to-figma/guide/) · [버전 히스토리](https://geulrara.github.io/html-to-figma/history.html)
 
 ## 배경 및 이미지 처리
 
@@ -105,7 +106,7 @@ html-to-figma/
 ## 공통 파일 구조
 
 - `manifest.json`, `code.ts`, `code.js`, `ui.html` — Figma 진입점, 소스 및 실행 파일
-- `index.html`, `guide.html`, `history.html` — 가이드 진입점, 사용 안내와 버전 히스토리
+- `index.html`, `guide/index.html`, `history.html` — 가이드 진입점, 사용 안내와 버전 히스토리
 - `css/common.css` — 공통 색상, 글꼴, 간격, 컨트롤과 모션 토큰
 - `css/guide.css`, `css/ui.css` — 공통 가이드 레이아웃과 플러그인 전용 레이아웃
 - `build.cjs`, `dev-server.cjs` — 빌드 및 자동 새로고침을 지원하는 로컬 서버
