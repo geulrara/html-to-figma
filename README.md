@@ -43,6 +43,10 @@ html-to-figma/
 
 `npm run dev`(Windows PowerShell에서는 `npm.cmd run dev`)를 실행한 뒤 [플러그인 UI](http://127.0.0.1:5000/ui.html), [사용 가이드](http://127.0.0.1:5000/guide/) 또는 [버전 히스토리](http://127.0.0.1:5000/history/)를 엽니다. HTML이나 `css/`의 스타일시트를 저장하면 열어 둔 페이지가 자동으로 새로고침됩니다.
 
+## 플러그인 UI
+
+Figma에서 실행되는 플러그인 화면은 `ui.html`을 기준으로 관리합니다. 버튼과 한 줄 입력칸은 공통 34px 높이를 사용합니다. 여러 줄 입력란은 내용을 편집할 공간을 유지합니다. [Figma 플러그인 UI 개발 문서](https://developers.figma.com/docs/plugins/creating-ui/)
+
 ## 버전 히스토리 작성 기준
 
 - 현재 버전은 `package.json`의 `version`을 기준으로 `history/index.html`에 표시합니다. 버전이 바뀌면 현재 버전 표시를 갱신하고 기존 버전의 기록은 남깁니다.
@@ -57,7 +61,7 @@ html-to-figma/
 - `header`, `main`, `section`, `footer` 등은 Figma 중첩 Frame으로 생성됩니다. 반복 UI는 반복 그룹 Frame으로 생성됩니다.
 - `section`의 단색 배경, 기본 `linear-gradient` / `radial-gradient`, `background-image:url(...)`를 Frame Fill로 적용합니다. 다른 요소의 배경은 Rectangle Fill로 구현합니다. 여러 CSS 배경 레이어나 복잡한 gradient/position/size의 완전 재현은 아직 지원하지 않습니다.
 - `<img src="...">`는 원본 URL 또는 업로드한 파일명을 먼저 확인합니다. UI가 접근할 수 있는 이미지 URL은 PNG 데이터로 변환합니다. 브라우저 CORS 정책에 막히면 Figma의 `figma.createImageAsync(URL)`을 재시도합니다. 둘 다 실패하거나 src가 비었을 때만 `이미지 영역 (로드 실패)`을 표시합니다.
-- 로컬 이미지 업로드나 **클립보드 이미지 직접 붙여넣기**를 지원합니다. 직접 붙여넣은 이미지는 원격 URL 로드 실패 시 대체 소스로 사용할 수 있습니다.
+- 원본 이미지가 열리지 않으면 **File → 대체 이미지 파일 선택**으로 이미지를 추가합니다. 복사한 이미지는 플러그인 창에서 `Ctrl/⌘ + V`로 추가할 수 있습니다.
 - 플러그인은 운영체제의 클립보드를 자동으로 조작해 Figma 캔버스에 Paste 명령을 실행할 수 없습니다. 대신 `figma.createImage`/`figma.createImageAsync`와 `Image Fill`로 실제 이미지를 지정 좌표에 생성합니다.
 - Figma `createImageAsync`는 PNG/JPEG/GIF URL을 지원합니다. WebP/SVG는 UI의 PNG 변환이 가능할 때 지원하며, CORS와 접근 제약으로 변환이 막히면 원본을 표시할 수 없을 수 있습니다.
 - Link 탭은 공개 HTML/CSS를 CORS 허용 서버에서 직접 받아오는 방식입니다. 로그인된 SPA 및 원격 웹페이지의 JavaScript를 완전히 재현하지 못합니다.

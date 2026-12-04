@@ -38,8 +38,9 @@
   <div class="upload__files" id="fileList" aria-live="polite"><span class="upload__file upload__file--empty">선택한 파일 없음</span></div>
 </div>
 <div class="clipboard-upload">
-  <button id="clipboardImageBtn" type="button" class="control-button">클립보드 이미지 가져오기</button>
-  <span class="clipboard-upload__hint">우선 &lt;img src&gt; URL을 직접 가져옵니다. 실패 시 이곳에 직접 붙여넣은 이미지를 대체 이미지로 사용할 수 있습니다.</span>
+  <button id="fallbackImageBtn" type="button" class="control-button">대체 이미지 파일 선택</button>
+  <input id="fallbackImageInput" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" hidden>
+  <span class="clipboard-upload__hint">원본 이미지를 불러오지 못하면 여기서 선택한 이미지로 대체합니다. 복사한 이미지는 플러그인 창에서 Ctrl/⌘+V로 추가할 수 있습니다.</span>
 </div>
 <p class="panel-note">로컬 이미지: PNG, JPEG, GIF, WebP, SVG (8MB/개) · 코드: 1MB/개</p></section>
 <section id="panel-link" role="tabpanel" aria-labelledby="mode-link" hidden><div class="url-import">
@@ -176,7 +177,7 @@
   const localAssets = new Map();
   // 업로드한 JSON은 파일 경로로 불러오고, 편집기 JSON은 window.pageData로 제공합니다.
   const localJsonAssets = new Map();
-  const pastedImages = [];
+  const fallbackImages = [];
   const placeholders = {
     html: '<main class="page">\n  <h1>페이지 제목</h1>\n  <p>문단을 입력하세요.</p>\n  <img src="hero.png" alt="예시">\n</main>',
     css: '.page { padding: 24px; background: #fff; }\nh1 { font-size: 32px; color: #111; }\nimg { width: 100%; height: auto; }',
@@ -429,15 +430,15 @@
     } finally { URL.revokeObjectURL(blobUrl); }
   }
   function resolveAssetsInHtml(markup) {
-    if (!localAssets.size && !pastedImages.length) return markup;
+    if (!localAssets.size && !fallbackImages.length) return markup;
     const documentCopy = new DOMParser().parseFromString(markup,'text/html');
     let pastedIndex = 0;
     for(const img of documentCopy.querySelectorAll('img')) {
       const raw = img.getAttribute('src') || '';
       if (/^(data:|blob:|https?:|\/\/)/i.test(raw)) continue;
       const asset = localAssets.get(assetName(raw));
-      // 주소를 해석하지 못한 이미지에만 클립보드 이미지를 사용합니다.
-      const source = asset || pastedImages[pastedIndex];
+      // 주소를 해석하지 못한 이미지에만 대체 이미지를 사용합니다.
+      const source = asset || fallbackImages[pastedIndex];
       if (source) {
         img.setAttribute('src',source);
         img.removeAttribute('srcset');
@@ -460,7 +461,7 @@
     list.replaceChildren();
     const loaded = Object.entries(importedFiles).filter(([_, name]) => !!name);
     for(const name of localAssets.keys()) loaded.push(["IMG",name]);
-    pastedImages.forEach((_,index)=>loaded.push(["PASTE",'클립보드 이미지 '+(index+1)]));
+    fallbackImages.forEach((_,index)=>loaded.push(["대체",'대체 이미지 '+(index+1)]));
     if (!loaded.length) {
       const none = document.createElement('span');
       none.className = 'upload__file upload__file--empty';
@@ -518,33 +519,32 @@
       $('fileInput').value = '';
     }
   }
-  async function storePastedImage(blob) {
-    if (!blob || !blob.type.startsWith('image/')) throw new Error('클립보드에서 이미지가 발견되지 않았습니다.');
+  async function storeFallbackImage(blob) {
+    if (!blob || !blob.type.startsWith('image/')) throw new Error('이미지 파일을 선택하거나 복사한 이미지를 붙여넣으세요.');
     if (blob.size > 8*1024*1024) throw new Error('이미지가 8MB를 초과합니다.');
-    if (pastedImages.length >= 30) throw new Error('클립보드 이미지는 최대 30개까지 지원합니다.');
-    const image = new File([blob], 'clipboard.png', {type:blob.type});
-    pastedImages.push(await readAsset(image));
+    if (fallbackImages.length >= 30) throw new Error('대체 이미지는 최대 30개까지 지원합니다.');
+    fallbackImages.push(await readAsset(blob));
     refreshFileList();
     restartPagination();
     render();
-    $('statusText').textContent = '클립보드 이미지 '+pastedImages.length+'개 연결 완료';
+    $('statusText').textContent = '대체 이미지 '+fallbackImages.length+'개 연결 완료';
   }
-  $('clipboardImageBtn').addEventListener('click', async () => {
-    try {
-      if (!navigator.clipboard?.read) throw new Error('브라우저 클립보드 직접 읽기가 제한됐습니다. 플러그인 창을 클릭하고 Ctrl/⌘+V를 사용하세요.');
-      const items = await navigator.clipboard.read();
-      const item = items.find(candidate=>candidate.types.some(type=>type.startsWith('image/')));
-      if (!item) throw new Error('클립보드에 복사된 이미지가 없습니다.');
-      const type = item.types.find(type=>type.startsWith('image/'));
-      await storePastedImage(await item.getType(type));
-    } catch (error) { $('errorText').textContent = error instanceof Error ? error.message : String(error); }
+  const fallbackImageInput = $('fallbackImageInput');
+  $('fallbackImageBtn').addEventListener('click', () => fallbackImageInput.click());
+  fallbackImageInput.addEventListener('change', async () => {
+    const image = fallbackImageInput.files[0];
+    if (!image) return;
+    $('errorText').textContent = '';
+    try { await storeFallbackImage(image); }
+    catch (error) { $('errorText').textContent = error instanceof Error ? error.message : String(error); }
+    finally { fallbackImageInput.value = ''; }
   });
   document.addEventListener('paste', async event => {
     if (document.activeElement === editor || document.activeElement === urlInput) return;
     const item = [...(event.clipboardData?.items || [])].find(item=>item.kind==='file' && item.type.startsWith('image/'));
     if (!item) return;
     event.preventDefault();
-    try { await storePastedImage(item.getAsFile()); }
+    try { await storeFallbackImage(item.getAsFile()); }
     catch (error) { $('errorText').textContent = error instanceof Error ? error.message : String(error); }
   });
   $('uploadBtn').addEventListener('click', () => $('fileInput').click());
@@ -1311,7 +1311,7 @@
       code.json = '';
     localAssets.clear();
     localJsonAssets.clear();
-    pastedImages.length = 0;
+    fallbackImages.length = 0;
     refreshFileList();
     editor.value = '';
     urlInput.value = '';
@@ -1353,8 +1353,8 @@
     let clipboardIndex=0;
     for (const item of payload.layers) {
       if (item.type==='IMAGE') {
-        // 클립보드 이미지는 사용자가 직접 등록한 대체 이미지로 사용합니다.
-        if (pastedImages[clipboardIndex]) item.fallbackSrc=pastedImages[clipboardIndex];
+        // 사용자가 등록한 대체 이미지를 순서대로 적용합니다.
+        if (fallbackImages[clipboardIndex]) item.fallbackSrc=fallbackImages[clipboardIndex];
         clipboardIndex++;
         if (mapping.has(item.src)) item.src=mapping.get(item.src);
       }
