@@ -18,6 +18,7 @@ html-to-figma/
 ├── manifest.json
 ├── package.json
 ├── guide.html
+├── history.html
 ├── README.md
 ├── dev-server.cjs
 ├── tsconfig.json
@@ -38,11 +39,16 @@ html-to-figma/
 
 ## 로컬 미리보기
 
-`npm run dev`(Windows PowerShell에서는 `npm.cmd run dev`)를 실행한 뒤 [플러그인 UI](http://127.0.0.1:5000/ui.html) 또는 [사용 가이드](http://127.0.0.1:5000/guide.html)를 엽니다. HTML이나 `css/`의 스타일시트를 저장하면 열어 둔 페이지가 자동으로 새로고침됩니다.
+`npm run dev`(Windows PowerShell에서는 `npm.cmd run dev`)를 실행한 뒤 [플러그인 UI](http://127.0.0.1:5000/ui.html), [사용 가이드](http://127.0.0.1:5000/guide.html) 또는 [버전 히스토리](http://127.0.0.1:5000/history.html)를 엽니다. HTML이나 `css/`의 스타일시트를 저장하면 열어 둔 페이지가 자동으로 새로고침됩니다.
+
+## 버전 히스토리 작성 기준
+
+- 현재 버전은 `package.json`의 `version`을 기준으로 `history.html`에 표시합니다. 버전이 바뀌면 현재 버전 표시를 갱신하고 기존 버전의 기록은 남깁니다.
+- 사용자가 체감할 수 있는 기능 추가, 변경, 수정, 삭제를 기록합니다. 변경된 점을 쉬운 말로 설명하고, 사용 방법이 있다면 실제 화면에 표시되는 버튼이나 메뉴 이름으로 안내합니다.
 
 ## GitHub Pages
 
-`geulrara/html-to-figma`의 `main` 브랜치에 푸시하면 사용 가이드가 배포됩니다. Pages에는 가이드 진입점과 본문, 가이드용 스타일시트 2개, 브랜드 로고 `img/logo.svg`가 포함됩니다. [배포된 사용 가이드](https://geulrara.github.io/html-to-figma/)
+`geulrara/html-to-figma`의 `main` 브랜치에 푸시하면 사용 가이드와 버전 히스토리가 배포됩니다. Pages에는 가이드 진입점과 본문, `history.html`, 가이드용 스타일시트 2개, 브랜드 로고 `img/logo.svg`가 포함됩니다. [배포된 사용 가이드](https://geulrara.github.io/html-to-figma/) · [버전 히스토리](https://geulrara.github.io/html-to-figma/history.html)
 
 ## 배경 및 이미지 처리
 
@@ -99,7 +105,7 @@ html-to-figma/
 ## 공통 파일 구조
 
 - `manifest.json`, `code.ts`, `code.js`, `ui.html` — Figma 진입점, 소스 및 실행 파일
-- `index.html`, `guide.html` — 가이드 진입점과 본문
+- `index.html`, `guide.html`, `history.html` — 가이드 진입점, 사용 안내와 버전 히스토리
 - `css/common.css` — 공통 색상, 글꼴, 간격, 컨트롤과 모션 토큰
 - `css/guide.css`, `css/ui.css` — 공통 가이드 레이아웃과 플러그인 전용 레이아웃
 - `build.cjs`, `dev-server.cjs` — 빌드 및 자동 새로고침을 지원하는 로컬 서버
