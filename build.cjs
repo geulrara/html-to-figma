@@ -11,6 +11,11 @@ for (const name of ['css/common.css', 'css/ui.css']) {
   if (!stylesheet.test(bundledUi)) throw new Error(`ui.html must link ${name}.`);
   bundledUi = bundledUi.replace(stylesheet, () => '<style>\n' + read(name).trimEnd() + '\n</style>');
 }
+const helpPage = read('help/index.html');
+const helpFrame = /<iframe\b[^>]*\bsrc=["']help\/index\.html["'][^>]*><\/iframe>/i;
+if (!helpFrame.test(bundledUi)) throw new Error('ui.html must reference help/index.html.');
+const escapeAttribute = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+bundledUi = bundledUi.replace(helpFrame, frame => frame.replace(/\bsrc=(["'])help\/index\.html\1/i, `srcdoc="${escapeAttribute(helpPage)}"`));
 const logoPath = 'img/logo_symbol.png';
 const logoSource = 'src="' + logoPath + '"';
 if (!bundledUi.includes(logoSource)) throw new Error(`ui.html must reference ${logoPath}.`);

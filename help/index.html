@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HTML to Figma 도움말</title>
+  <style>
+    :root { color-scheme: light dark; font: 12px/1.5 Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--figma-color-bg-secondary, #f7f9fc); color: var(--figma-color-text, #182737); }
+    main { padding: 14px; }
+    section { padding: 14px; border: 1px solid var(--figma-color-border, #dce5ee); border-radius: 8px; background: var(--figma-color-bg, #fff); }
+    section + section { margin-top: 10px; }
+    section:first-child { border-color: var(--figma-color-border-selected, #b8dcff); background: var(--figma-color-bg-selected-secondary, #edf7ff); }
+    h2 { display: flex; align-items: center; gap: 7px; margin: 0 0 10px; font-size: 12px; font-weight: 650; line-height: 1.4; }
+    h2::before { width: 3px; height: 12px; border-radius: 2px; background: #0d99ff; content: ""; }
+    ul { display: grid; gap: 9px; margin: 0; padding-left: 16px; color: var(--figma-color-text-secondary, #536477); font-size: 11px; line-height: 1.7; overflow-wrap: anywhere; }
+    li::marker { color: var(--figma-color-text-tertiary, #aaa); font-size: 9px; }
+    section:first-child ul { padding-left: 0; list-style: none; }
+    strong { color: var(--figma-color-text, #182737); font-weight: 600; }
+    p { margin: 0 0 12px; color: var(--figma-color-text-secondary, #536477); font-size: 11px; line-height: 1.7; overflow-wrap: anywhere; }
+    .contact-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    a { display: inline-flex; min-height: 34px; align-items: center; justify-content: center; padding: 0 13px; border: 1px solid var(--figma-color-border, #ddd); border-radius: 6px; color: var(--figma-color-text, #182737); font-size: 12px; font-weight: 650; text-decoration: none; }
+    a.primary { border-color: #0969aa; background: #0969aa; color: #fff; }
+    kbd { padding: 1px 4px; border: 1px solid var(--figma-color-border, #e6e6e6); border-radius: 4px; background: var(--figma-color-bg-secondary, #f0f5fa); color: var(--figma-color-text-secondary, #536477); font: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <section>
+      <h2>시작하기</h2>
+      <ul><li>Figma 디자인 파일에서 <strong>HTML to Figma</strong> 플러그인을 실행합니다. 가져올 소스에 맞춰 <strong>File</strong>, <strong>Edit</strong>, <strong>Link</strong> 중 하나를 선택합니다.</li></ul>
+    </section>
+    <section>
+      <h2>File · 파일 가져오기</h2>
+      <ul>
+        <li><strong>파일 선택</strong>에서 HTML, CSS, JS, JSON과 이미지를 선택합니다.</li>
+        <li>대체 이미지는 <strong>클립보드 이미지 가져오기</strong>로 추가합니다.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Edit · 코드 직접 입력</h2>
+      <ul>
+        <li>HTML·CSS·JS·JSON 탭에 해당 코드를 입력합니다.</li>
+        <li>입력한 JS는 렌더링할 때 자동 실행됩니다.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Link · 웹페이지 불러오기</h2>
+      <ul>
+        <li><strong>WEBPAGE URL</strong>에 주소를 입력하고 <strong>URL 불러오기</strong>를 누릅니다.</li>
+        <li>CORS 접근을 허용하는 공개 페이지를 가져올 수 있습니다.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>공통 · 설정, 렌더링 및 삽입</h2>
+      <ul>
+        <li><strong>Width</strong>로 너비를 설정합니다. <strong>Height</strong>는 자동 계산됩니다.</li>
+        <li>필요하면 <strong>배경 · 도형 · 이미지 레이어 포함</strong>을 선택합니다.</li>
+        <li><strong>렌더링 확인</strong>에서 화면과 레이어를 확인합니다. 준비되면 <strong>Figma에 삽입</strong>을 누릅니다.</li>
+        <li>높이가 6,000px을 넘으면 <strong>다음 영역 Figma에 삽입</strong>을 누릅니다.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>키보드 접근성</h2>
+      <ul>
+        <li><kbd>Tab</kbd>·<kbd>Shift</kbd>+<kbd>Tab</kbd>으로 항목을 이동합니다. <kbd>Enter</kbd>·<kbd>Space</kbd>로 버튼을 실행합니다.</li>
+        <li><strong>입력 모드</strong>와 <strong>소스 파일</strong> 탭은 <kbd>←</kbd>·<kbd>→</kbd>로 전환합니다. <kbd>Home</kbd>·<kbd>End</kbd>로 첫 탭과 마지막 탭에 이동합니다.</li>
+        <li><strong>WEBPAGE URL</strong>에 주소를 입력하고 <kbd>Enter</kbd>를 누릅니다.</li>
+        <li>도움말 본문에 초점을 둔 뒤 <kbd>↑</kbd>·<kbd>↓</kbd>로 스크롤합니다. <kbd>Esc</kbd>로 닫으면 도움말 버튼으로 초점이 돌아갑니다.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>소중한네시간의 피그마 플러그인 제작</h2>
+      <p>소중한네시간은 피그마의 반복 작업을 줄이는 플러그인을 제작합니다. 플러그인 기능 문의와 새로운 기능 제안도 받고 있으니, 필요한 기능이나 자동화하려는 작업 흐름을 알려주세요.</p>
+      <div class="contact-group">
+        <a class="primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=geulrarar%40kakao.com" target="_blank" rel="noopener noreferrer">플러그인 제작 문의</a>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=geulrarar%40kakao.com" target="_blank" rel="noopener noreferrer">플러그인 기능 제안</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    window.addEventListener('message', event => {
+      if (event.source !== window.parent || !event.data || event.data.type !== 'help-theme') return;
+      Object.keys(event.data.tokens).forEach(property => {
+        document.documentElement.style.setProperty(property, event.data.tokens[property]);
+      });
+    });
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        window.parent.postMessage('close-help', '*');
+      }
+    });
+  </script>
+</body>
+</html>

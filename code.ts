@@ -65,18 +65,19 @@ function solidPaint(hex: string, opacity = 1): SolidPaint | null {
 async function importLayers(payload: Extract<PluginMessage, { type: "IMPORT_DOM" }>["payload"]): Promise<void> {
   const frame = figma.createFrame();
   frame.name = payload.frameName || "HTML Import";
-  // Keep successive slices aligned with their original document coordinates.
+  // 구간 좌표 보정
+  // 이어서 가져온 구간을 원래 문서 위치에 맞춥니다.
   frame.y = Math.max(0, Number((payload as any).chunkStart) || 0);
   frame.resize(Math.max(1, payload.width), Math.max(1, payload.height));
   frame.fills = [];
-  frame.clipsContent = true; // clip each 6,000px page slice at its exact bounds
+  frame.clipsContent = true; // 각 6,000px 구간을 지정한 경계에서 자릅니다.
 
   let importedCount = 0;
   let failedImages = 0;
-  let createdFrames = 1; // root frame
+  let createdFrames = 1; // 최상위 프레임
   let placeholders = 0;
-  // The Figma API exposes fonts available to this editor, not the operating-system font filesystem.
-  // Cache the list once per import and match family/style using CSS font-family fallbacks.
+  // 글꼴 검색
+  // 가져오기마다 Figma에서 쓸 수 있는 글꼴 목록을 저장하고 CSS 대체 글꼴 순서대로 찾습니다.
   const availableFonts = await figma.listAvailableFontsAsync();
   const familyStyles = new Map<string, Map<string, FontName>>();
   for (const entry of availableFonts) {
@@ -119,7 +120,8 @@ async function importLayers(payload: Extract<PluginMessage, { type: "IMPORT_DOM"
     }
   }
   function gradientPaint(value: NonNullable<TextRun['gradient']>): GradientPaint {
-    // Plugin gradientTransform is normalized to the text paint geometry.
+    // 그라데이션 좌표
+    // 텍스트 채우기 영역을 기준으로 좌표를 정규화합니다.
     const transforms: Record<string, Transform> = {
       right: [[1,0,0],[0,1,0]],
       left: [[-1,0,1],[0,-1,1]],
@@ -249,7 +251,8 @@ async function importLayers(payload: Extract<PluginMessage, { type: "IMPORT_DOM"
       node.textAlignHorizontal=item.textAlign;
       node.x=item.x-target.x;
       node.y=item.y-target.y;
-      // Keep the owner's content width so <br> and wrapping match browser flow.
+      // 줄바꿈 유지
+      // 브라우저에서 보인 줄바꿈을 재현하도록 원래 콘텐츠 너비를 적용합니다.
       node.resize(Math.max(1,item.width),Math.max(1,item.height));
       node.textAutoResize='HEIGHT';
       const defaultFill=solidPaint(item.color||'#1e1e1e');

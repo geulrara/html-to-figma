@@ -13,9 +13,9 @@
 <body>
 <div class="app">
 <header class="header">
-  <div class="brand"><img class="brand__mark" src="img/logo_symbol.png" width="18" height="18" alt="">HTML to Figma</div>
+  <div class="brand"><img class="brand__mark" src="img/logo_symbol.png" width="18" height="18" alt=""><h1>HTML to Figma</h1></div>
   <div class="header__actions">
-    <span class="header__version">BETA · 2.5.1</span>
+    <span class="header__version">v2.5.1</span>
     <button id="helpTrigger" class="help-trigger" type="button" aria-label="사용 방법 및 키보드 접근성 안내 열기" aria-haspopup="dialog" aria-controls="helpDialog">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.8 1.7c-1 .9-1.6 1.2-1.6 2.8M12 17h.01"/></svg>
     </button>
@@ -88,54 +88,8 @@
     </div>
     <button id="helpClose" class="help-dialog__close" type="button" aria-label="도움말 닫기" autofocus>×</button>
   </div>
-  <div id="helpBody" class="help-dialog__body" role="region" aria-label="도움말 본문" tabindex="0">
-    <section class="help-dialog__section" aria-labelledby="helpGettingStarted">
-      <h3 id="helpGettingStarted">시작하기</h3>
-      <ul class="help-dialog__list" role="list">
-        <li>Figma 디자인 파일에서 <strong>HTML to Figma</strong> 플러그인을 실행합니다. 가져올 소스에 맞춰 <strong>File</strong>, <strong>Edit</strong>, <strong>Link</strong> 중 하나를 선택합니다.</li>
-      </ul>
-    </section>
-    <section class="help-dialog__section">
-      <h3>File · 파일 가져오기</h3>
-      <ul class="help-dialog__list">
-        <li><strong>파일 선택</strong>에서 HTML, CSS, JS, JSON과 이미지를 선택합니다.</li>
-        <li>대체 이미지는 <strong>클립보드 이미지 가져오기</strong>로 추가합니다.</li>
-      </ul>
-    </section>
-    <section class="help-dialog__section">
-      <h3>Edit · 코드 직접 입력</h3>
-      <ul class="help-dialog__list">
-        <li>HTML·CSS·JS·JSON 탭에 해당 코드를 입력합니다.</li>
-        <li>입력한 JS는 렌더링할 때 자동 실행됩니다.</li>
-      </ul>
-    </section>
-    <section class="help-dialog__section">
-      <h3>Link · 웹페이지 불러오기</h3>
-      <ul class="help-dialog__list">
-        <li><strong>WEBPAGE URL</strong>에 주소를 입력하고 <strong>URL 불러오기</strong>를 누릅니다.</li>
-        <li>CORS 접근을 허용하는 공개 페이지를 가져올 수 있습니다.</li>
-      </ul>
-    </section>
-    <section class="help-dialog__section">
-      <h3>공통 · 설정, 렌더링 및 삽입</h3>
-      <ul class="help-dialog__list">
-        <li><strong>Width</strong>로 너비를 설정합니다. <strong>Height</strong>는 자동 계산됩니다.</li>
-        <li>필요하면 <strong>배경 · 도형 · 이미지 레이어 포함</strong>을 선택합니다.</li>
-        <li><strong>렌더링 확인</strong>에서 화면과 레이어를 확인합니다. 준비되면 <strong>Figma에 삽입</strong>을 누릅니다.</li>
-        <li>높이가 6,000px을 넘으면 <strong>다음 영역 Figma에 삽입</strong>을 누릅니다.</li>
-      </ul>
-    </section>
-    <section class="help-dialog__section" aria-labelledby="helpKeyboard">
-      <h3 id="helpKeyboard">키보드 접근성</h3>
-      <ul class="help-dialog__list">
-        <li><kbd>Tab</kbd>·<kbd>Shift</kbd>+<kbd>Tab</kbd>으로 항목을 이동합니다. <kbd>Enter</kbd>·<kbd>Space</kbd>로 버튼을 실행합니다.</li>
-        <li><strong>입력 모드</strong>와 <strong>소스 파일</strong> 탭은 <kbd>←</kbd>·<kbd>→</kbd>로 전환합니다. <kbd>Home</kbd>·<kbd>End</kbd>로 첫 탭과 마지막 탭에 이동합니다.</li>
-        <li><strong>WEBPAGE URL</strong>에 주소를 입력하고 <kbd>Enter</kbd>를 누릅니다.</li>
-        <li>도움말 본문에 초점을 둔 뒤 <kbd>↑</kbd>·<kbd>↓</kbd>로 스크롤합니다. <kbd>Esc</kbd>로 닫으면 도움말 버튼으로 초점이 돌아갑니다.</li>
-      </ul>
-    </section>
-  </div>
-</dialog>
+  <iframe id="helpFrame" class="help-frame" src="help/index.html" title="도움말 본문"></iframe>
+  </dialog>
 <script>
 (() => {
   'use strict';
@@ -143,13 +97,37 @@
   const helpTrigger = $('helpTrigger');
   const helpDialog = $('helpDialog');
   const helpClose = $('helpClose');
-  const helpBody = $('helpBody');
+  const helpFrame = $('helpFrame');
+  const helpThemeProperties = [
+    '--figma-color-bg',
+    '--figma-color-bg-secondary',
+    '--figma-color-bg-selected-secondary',
+    '--figma-color-border',
+    '--figma-color-border-selected',
+    '--figma-color-text',
+    '--figma-color-text-secondary',
+    '--figma-color-text-tertiary'
+  ];
+  const syncHelpTheme = () => {
+    const style = getComputedStyle(document.documentElement);
+    const tokens = {};
+    helpThemeProperties.forEach(property => {
+      const value = style.getPropertyValue(property).trim();
+      if (value) tokens[property] = value;
+    });
+    helpFrame.contentWindow.postMessage({ type: 'help-theme', tokens }, '*');
+  };
+  helpFrame.addEventListener('load', syncHelpTheme);
   helpTrigger.addEventListener('click', () => {
     helpDialog.showModal();
-    helpBody.scrollTop = 0;
+    syncHelpTheme();
+    if (helpFrame.contentWindow) helpFrame.contentWindow.scrollTo(0, 0);
   });
   helpClose.addEventListener('click', () => helpDialog.close());
   helpDialog.addEventListener('close', () => helpTrigger.focus());
+  window.addEventListener('message', event => {
+    if (event.source === helpFrame.contentWindow && event.data === 'close-help') helpDialog.close();
+  });
   helpDialog.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -157,9 +135,6 @@
       helpDialog.close();
       return;
     }
-    if (event.key !== 'Tab') return;
-    event.preventDefault();
-    (document.activeElement === helpClose ? helpBody : helpClose).focus();
   });
 
   function bindTabList(tabs, activate) {
@@ -199,8 +174,7 @@
   };
   const importedFiles = {html: null, css: null, js: null, json: null};
   const localAssets = new Map();
-  // Preserve named uploaded JSONs for page JS using fetch('./data/file.json').
-  // The primary JSON editor remains available as window.pageData.
+  // 업로드한 JSON은 파일 경로로 불러오고, 편집기 JSON은 window.pageData로 제공합니다.
   const localJsonAssets = new Map();
   const pastedImages = [];
   const placeholders = {
@@ -212,8 +186,8 @@
   const urlInput = $('urlInput');
   const loadUrlBtn = $('loadUrlBtn');
   let sourceUrl = null;
-  // Preserve the remote document's executable scripts. Its JSON resources are
-  // requested through a narrow UI bridge because srcdoc has an opaque origin.
+  // 원격 스크립트와 JSON 요청
+  // 미리보기의 독립된 출처에서 JSON을 읽을 수 있도록 UI를 통해 전달합니다.
   let linkScripts = [];
   let linkScriptCount = 0;
   let runtimeJsonLoaded = 0;
@@ -225,7 +199,8 @@
   let reviewConfirmed = false;
   let reviewOpen = false;
   let reviewWhenReady = false;
-  // Tracks the current iframe navigation. Late messages from older renders are ignored.
+  // 렌더링 세션 관리
+  // 이전 미리보기에서 도착한 메시지는 무시합니다.
   let renderBooted = false;
   let renderWarningTimer = null;
   let renderFailureTimer = null;
@@ -237,14 +212,14 @@
     const available = Math.max(1, renderViewport.clientWidth - 2 || 326);
     const scale = Math.min(1, available / width);
     preview.style.transform = 'scale(' + scale + ')';
-    // The measurement iframe stays at a stable 900px viewport. Scroll inside
-    // the iframe for long pages; never scale its DOM viewport to measuredHeight.
+    // 미리보기 높이 고정
+    // 측정 화면은 900px로 유지하고 긴 페이지는 내부에서 스크롤합니다.
     $('renderStage').style.height = Math.max(1, Math.ceil(900 * scale)) + 'px';
     $('renderStage').style.width = Math.max(1, Math.ceil(width * scale)) + 'px';
   }
   reviewButton.addEventListener('click', () => {
-    // Opening the viewer must not depend on a network-dependent completion event.
-    // The Figma insert action remains disabled until the collector acknowledges readiness.
+    // 미리보기 열기와 삽입 준비
+    // 미리보기는 즉시 열고, 준비 신호를 받은 뒤 삽입을 허용합니다.
     if (!previewReady && reviewButton.dataset.retry === 'true') {
       reviewButton.dataset.retry = 'false';
       render({keepApproval: reviewConfirmed});
@@ -265,7 +240,7 @@
       } else {
         reviewWhenReady = true;
         $('reviewStatus').textContent = 'HTML 화면 열림 · 데이터 렌더링 확인 중';
-        // The renderer may still be parsing a remote script: request an explicit status.
+        // 원격 스크립트 처리 중에는 현재 상태를 다시 요청합니다.
         preview.contentWindow?.postMessage({type:'RENDER_PROBE',renderId:renderToken}, '*');
       }
     } else if (!previewReady) {
@@ -302,7 +277,7 @@
     $('errorText').textContent = '';
     $('statusText').textContent = '웹페이지 HTML 가져오는 중...';
     try {
-      // Direct-only: no third-party proxy; a site must allow cross-origin reads.
+      // 외부 프록시 없이 교차 출처 읽기를 허용한 사이트에서 직접 가져옵니다.
       const response = await fetch(parsed.href, {mode:'cors', credentials:'omit', redirect:'follow'});
       if (!response.ok) throw new Error('웹페이지 응답 오류: HTTP ' + response.status);
       const actualUrl = response.url || parsed.href;
@@ -311,14 +286,13 @@
       const baseTag = doc.querySelector('base[href]');
       const baseUrl = baseTag ? resourceUrl(baseTag.getAttribute('href'), actualUrl) : actualUrl;
       let pageCss = '';
-      // Keep script order: libraries must initialize before the code that
-      // constructs tables and page navigation. Only executable JS is retained;
-      // JSON-LD and application/json scripts remain inert DOM data.
+      // 스크립트 실행 순서 유지
+      // 라이브러리를 먼저 실행하고 JSON 데이터는 DOM에 그대로 둡니다.
       const nextScripts = [];
       for (const script of [...doc.querySelectorAll('script')]) {
         const kind = (script.getAttribute('type') || '').trim().toLowerCase();
         if (kind === 'application/json' || kind === 'application/ld+json') {
-          // Preserve inline JSON blocks used by document.getElementById().
+          // 원래 ID로 조회할 수 있도록 인라인 JSON을 유지합니다.
           if (script.closest('head')) doc.body.appendChild(script);
           continue;
         }
@@ -349,13 +323,12 @@
           loadedCss++;
         } catch {
           skippedCss++;
-          // Stylesheets may load as CSS even when the response is not CORS-readable.
-          // Keep the original URL, rather than silently dropping the page style.
+          // 교차 출처 제한으로 CSS 내용을 읽을 수 없으면 원래 주소를 유지합니다.
           if (/^https?:\/\//i.test(href)) cssImports.push('@import url("' + href.replace(/"/g,'%22') + '");');
         }
         link.remove();
       }
-      // Resolve lazy images and srcset before srcdoc: srcset can override src.
+      // 미리보기 전에 지연 로딩 이미지와 srcset의 실제 주소를 확정합니다.
       for (const img of doc.querySelectorAll('img')) {
         const initial = img.getAttribute('src') || img.getAttribute('data-src') || img.getAttribute('data-original') || '';
         const firstSrcset = (img.getAttribute('srcset') || img.getAttribute('data-srcset') || '').split(',')[0].trim().split(/\s+/)[0];
@@ -365,7 +338,7 @@
         img.removeAttribute('data-srcset');
         img.setAttribute('loading', 'eager');
       }
-      // Convert relative resources to absolute references before srcdoc rendering.
+      // 미리보기에서 리소스를 찾을 수 있도록 상대 경로를 절대 주소로 바꿉니다.
       for (const node of doc.querySelectorAll('[src],[href],[poster]')) {
         for (const attr of ['src', 'href', 'poster']) {
           const value = node.getAttribute(attr);
@@ -373,8 +346,7 @@
         }
       }
       for (const node of doc.querySelectorAll('[style]')) node.setAttribute('style', rewriteCssUrls(node.getAttribute('style') || '', baseUrl));
-      // The executable scripts are rendered later in the isolated iframe.
-      // Keep inert JSON blocks accessible to page scripts by their original IDs.
+      // 실행 코드는 격리된 미리보기에서 실행하고 JSON은 원래 ID로 조회할 수 있게 유지합니다.
       for (const node of doc.querySelectorAll('iframe,object,embed,base,meta[http-equiv="refresh"]')) node.remove();
       for (const node of doc.querySelectorAll('*')) {
         for (const attr of [...node.attributes]) {
@@ -422,7 +394,7 @@
     if (ext === 'json') return 'json';
     return null;
   };
-  const MAX_FILE_SIZE = 1024 * 1024; // 1 MiB per source file
+  const MAX_FILE_SIZE = 1024 * 1024; // 파일당 최대 1 MiB
   function readSourceFile(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -436,8 +408,8 @@
     catch { return path.toLowerCase().split('/').pop(); }
   }
   async function readAsset(file) {
-    // Normalize uploaded PNG/JPEG/GIF/WebP/SVG to PNG pixels supported by
-    // figma.createImage(). This also prevents the 4096px dimension error.
+    // 이미지 형식과 크기 변환
+    // Figma에서 읽을 수 있는 PNG로 바꾸고 최대 4096px로 제한합니다.
     const blobUrl = URL.createObjectURL(file);
     try {
       const picture = await new Promise((resolve,reject) => {
@@ -464,7 +436,7 @@
       const raw = img.getAttribute('src') || '';
       if (/^(data:|blob:|https?:|\/\/)/i.test(raw)) continue;
       const asset = localAssets.get(assetName(raw));
-      // Clipboard images are used only for unresolved <img> references.
+      // 주소를 해석하지 못한 이미지에만 클립보드 이미지를 사용합니다.
       const source = asset || pastedImages[pastedIndex];
       if (source) {
         img.setAttribute('src',source);
@@ -519,7 +491,7 @@
         if (isImage) results.push({asset:true,name:file.name,text:await readAsset(file)});
         else results.push({tab,name:file.name,text:await readSourceFile(file)});
       }
-      // Commit the batch only after every file has been read successfully.
+      // 모든 파일을 읽은 뒤 업로드 결과를 한 번에 반영합니다.
       for (const result of results) {
         if(result.asset) localAssets.set(assetName(result.name),result.text);
         else {
@@ -528,8 +500,7 @@
           if (result.tab === 'json') localJsonAssets.set(assetName(result.name),result.text);
         }
       }
-      // Replacing a linked page with a local HTML file must not replay the
-      // old page's remote scripts or retain its URL base.
+      // 로컬 HTML로 바꾸면 이전 웹페이지의 스크립트와 기준 URL을 지웁니다.
       if (results.some(result => result.tab === 'html')) {
         sourceUrl=null;linkScripts=[];linkScriptCount=0;
         runtimeJsonLoaded=0;runtimeFetchErrors=[];linkScriptErrors=[];
@@ -582,7 +553,8 @@
   let previewReady = false;
   let activeRequest = null;
   let measuredHeight = 100;
-  // Each import is bounded to 6,000 CSS px; total document height remains measured independently.
+  // 구간별 삽입 한도
+  // 한 번에 6,000 CSS 픽셀까지 삽입하고 전체 높이는 별도로 측정합니다.
   const CHUNK_LIMIT = 6000;
   let importedThrough = 0;
   let pendingChunk = null;
@@ -604,10 +576,10 @@
   }
 
 
-  // This collector runs inside an opaque-origin sandboxed preview iframe.
-  // No parent DOM access or allow-same-origin privilege is necessary.
+  // 격리된 미리보기 측정
+  // 부모 문서에 접근하거나 같은 출처 권한을 사용할 필요가 없습니다.
   const collector = function () {
-    // This message is intentionally emitted before expensive DOM traversal or remote JS.
+    // DOM을 순회하거나 원격 코드를 실행하기 전에 시작 신호를 보냅니다.
     parent.postMessage({type:'RENDER_STARTED',renderId:window.__htfRenderId},'*');
     const hex = color => {
       const m = color.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
@@ -616,14 +588,12 @@
     const transparent = value => value === 'transparent' || value === 'rgba(0, 0, 0, 0)' || value === 'rgb(0 0 0 / 0)';
     const measure = (node, maxWidth, maxHeight) => {
       const r = node.getBoundingClientRect();
-      // DOMRect coordinates are viewport-relative: convert to page coordinates
-      // so scrolling to chunk 2 never corrupts height or layer positions.
+      // 스크롤해도 레이어 위치가 유지되도록 화면 좌표를 문서 좌표로 바꿉니다.
       const x = Math.max(0, r.left + window.scrollX), y = Math.max(0, r.top + window.scrollY);
       return { x, y, width: Math.min(r.right + window.scrollX, maxWidth) - x, height: Math.min(r.bottom + window.scrollY, maxHeight) - y };
     };
-    // URL imports commonly include 100vh/100% wrappers or min-height rules.
-    // Neutralize only percentage/viewport *heights*, keeping explicit px heights,
-    // padding and regular flow layout intact. Do this once per iframe render.
+    // 늘어나는 높이 보정
+    // 비율이나 화면 크기 기반 높이만 한 번 보정하고 고정 높이와 일반 배치를 유지합니다.
     let normalized = false;
     function normalizeFluidHeights() {
       if (normalized) return;
@@ -647,21 +617,19 @@
           const m = rule.style.getPropertyValue('min-height');
           if (!fluid.test(h) && !fluid.test(m)) continue;
           try { document.querySelectorAll(rule.selectorText).forEach(element => apply(element,h,m)); }
-          catch (_) { /* pseudo selector or unsupported selector */ }
+          catch (_) { /* 처리할 수 없는 가상 선택자 또는 기타 선택자 */ }
         }
       };
       for (const sheet of [...document.styleSheets]) {
-        try { scan(sheet.cssRules); } catch (_) { /* CORS stylesheets */ }
+        try { scan(sheet.cssRules); } catch (_) { /* 교차 출처 제한으로 읽을 수 없는 스타일시트 */ }
       }
     }
     const boxPadding = element => {
       const style = getComputedStyle(element);
       return {top: Math.max(0,parseFloat(style.paddingTop)||0), bottom: Math.max(0,parseFloat(style.paddingBottom)||0)};
     };
-    // Compute the bottom of *real content* instead of document scrollHeight.
-    // Each visible leaf contributes its own paint/text bounds; ancestors add
-    // trailing padding ONCE only when it moves the end beyond its children.
-    // This avoids the old cumulative-padding inflation on imported URLs.
+    // 실제 콘텐츠 높이 측정
+    // 각 요소의 표시 범위를 구하고, 자식 영역을 넘어가는 하단 여백은 한 번만 더합니다.
     function contentBottom(element, depth = 0) {
       if (depth > 96) return 0;
       const style = getComputedStyle(element);
@@ -688,13 +656,12 @@
       bottom = Math.max(bottom, directTextBottom);
       const isReplaced = ['IMG','SVG','CANVAS','VIDEO','IFRAME','INPUT','TEXTAREA','BUTTON','HR'].includes(element.tagName);
       const painted = style.backgroundImage !== 'none' || !transparent(style.backgroundColor);
-      // Intentional fixed-height empty panels count, but stretched wrappers don't.
+      // 고정 높이로 만든 빈 패널은 포함하고, 늘어난 바깥 요소는 제외합니다.
       const isLeaf = children.length === 0 && !directTextBottom;
       if ((isReplaced || (isLeaf && painted)) && rect.height > 0 && rect.width > 0) bottom = Math.max(bottom, rect.bottom + window.scrollY);
       if (bottom > 0) {
         const pad = boxPadding(element);
-        // Children already incorporate top padding through their actual DOM positions.
-        // Only add the container's own trailing padding to its furthest child.
+        // 상단 여백은 자식의 실제 위치에 반영되므로 하단 여백만 더합니다.
         if (children.length || directTextBottom) bottom += pad.bottom;
       }
       return bottom;
@@ -709,7 +676,7 @@
         const attrHeight = Number.parseFloat(image.getAttribute('height') || '') || 0;
         const minWidth = attrWidth || Math.max(160, rect.width);
         const minHeight = attrHeight || Math.max(96, rect.height);
-        // Do not alter working images. Only failed images receive a visible slot.
+        // 불러오지 못한 이미지에만 대체 표시를 만듭니다.
         if (rect.width < minWidth) image.style.setProperty('min-width', minWidth + 'px', 'important');
         if (rect.height < minHeight) image.style.setProperty('min-height', minHeight + 'px', 'important');
         image.dataset.htfPlaceholderSized = '1';
@@ -722,7 +689,7 @@
       if (!body) return 1;
       const bottom = contentBottom(body);
       const top = Math.max(0, body.getBoundingClientRect().top + window.scrollY);
-      // Finite browser/Figma bounds; the 6k-per-insert limit remains separate.
+      // 브라우저와 Figma의 측정 범위를 제한하고 구간별 삽입 한도는 별도로 적용합니다.
       return Math.max(1, Math.min(1000000, Math.ceil(Math.max(0,bottom-top))));
     }
     let lastHeight = 0;
@@ -757,7 +724,7 @@
         if (['SCRIPT', 'STYLE', 'IMG', 'BR'].includes(tag)) return '';
         const cls = typeof element.className === 'string'
           ? element.className.trim().split(/\s+/).filter(Boolean).slice(0, 2).join('.') : '';
-        // Require a stable class or a recognizable card/list item structure.
+        // 클래스가 일정하거나 카드·목록 구조가 명확할 때만 반복 요소로 인식합니다.
         const children = [...element.children].slice(0, 5).map(child => child.tagName.toLowerCase()).join('-');
         return tag + '|' + cls + '|' + children;
       };
@@ -775,8 +742,7 @@
           if (processed.has(child)) continue;
           const key = signature(child);
           const siblings = groups.get(key) || [];
-          // Do not group generic one-line markup. A repeated component needs
-          // class names, nested children, or list-item/article semantics.
+          // 반복 요소는 클래스 이름, 하위 구조 또는 목록·문서 요소로 판별합니다.
           const isComponent = !consumedInline.has(child) && siblings.length >= 2 &&
             (child.classList.length > 0 || child.children.length > 0 || ['LI','ARTICLE'].includes(child.tagName));
           if (!isComponent) {
@@ -802,8 +768,8 @@
           }
         }
       };
-      // Inline descendants (span/strong/em/br) form ONE editable text node.
-      // Every run retains a character range, so styled spans do not move or overlap.
+      // 인라인 텍스트 통합
+      // 하나의 편집 가능한 텍스트로 만들고 글자 범위별 스타일을 유지합니다.
       const consumedInline = new WeakSet();
       const inlineTags = new Set(['SPAN','STRONG','B','EM','I','A','SMALL','MARK','U','S','CODE','ABBR','TIME','SUP','SUB','BR']);
       const noTextOwner = new Set(['HEADER','MAIN','SECTION','FOOTER','NAV','ARTICLE','ASIDE','UL','OL','TABLE','TBODY','TR','FORM','FIGURE']);
@@ -816,7 +782,7 @@
         }
         const match=value.match(/rgba?\(\s*(\d+(?:\.\d+)?)\s*[,\s]\s*(\d+(?:\.\d+)?)\s*[,\s]\s*(\d+(?:\.\d+)?)(?:\s*[,\/]\s*([\d.]+))?\s*\)/i);
         if(match)return {r:Math.min(1,+match[1]/255),g:Math.min(1,+match[2]/255),b:Math.min(1,+match[3]/255),a:match[4]===undefined?1:Math.max(0,Math.min(1,+match[4]))};
-        // Resolve named colors without mutating the source element.
+        // 원본 요소를 변경하지 않고 색상 이름을 해석합니다.
         const probe=document.createElement('span');
         probe.style.color=value;
         if(!probe.style.color)return null;
@@ -863,7 +829,7 @@
         const backgroundImage = style.backgroundImage || 'none';
         const textClip = /text/i.test(style.backgroundClip || style.webkitBackgroundClip || '');
         if (textClip) return null;
-        // Computed backgroundImage resolves CSS variables and relative URLs.
+        // 계산된 배경 이미지 값에서 CSS 변수와 상대 주소를 해석합니다.
         const gradientMatch = backgroundImage.match(/(?:repeating-)?(linear|radial)-gradient\(/i);
         let gradient = null;
         if (gradientMatch) {
@@ -903,7 +869,7 @@
         const style=getComputedStyle(element);
         const fill=gradientFor(style);
         const rgba=colorToRGBA(style.color);
-        // Never turn transparent gradient text into black by default.
+        // 투명한 그라데이션 글자에 검은색을 기본값으로 적용하지 않습니다.
         const fallback=fill?.stops?.[0]?.color;
         const rgb=rgba && rgba.a>0 ? rgba : fallback;
         const color=rgb ? '#'+[rgb.r,rgb.g,rgb.b].map(v=>Math.round(255*v).toString(16).padStart(2,'0')).join('') : '#1e1e1e';
@@ -939,7 +905,7 @@
             if(node.nodeType===3){
               const raw=node.textContent||'';
               if(!raw.trim()){
-                // Preserve a meaningful whitespace separator between adjacent inline spans.
+                // 인라인 요소 사이에서 단어를 구분하는 공백을 유지합니다.
                 if(text && !/\s$/.test(text) && /\s/.test(raw))append(' ',styleAt(element));
                 continue;
               }
@@ -985,7 +951,7 @@
         if (style.display === 'none' || style.visibility === 'hidden') return;
         const box = measure(element, width, height);
         if (element.tagName === 'IMG' && (box.width <= 0 || box.height <= 0)) {
-          // Missing or zero-size img still needs a visible fallback slot.
+          // 누락되거나 크기가 없는 이미지에도 대체 표시를 만듭니다.
           const rect = element.getBoundingClientRect();
           box.x = Math.max(0, Number.isFinite(rect.left) ? rect.left+window.scrollX : 0);
           box.y = Math.max(0, Number.isFinite(rect.top) ? rect.top+window.scrollY : 0);
@@ -996,7 +962,7 @@
         const tag = element.tagName.toLowerCase();
         const name = element.getAttribute('aria-label') || element.id ||
           (typeof element.className === 'string' ? element.className.trim().split(/\s+/)[0] : '') || tag;
-        // Semantic containers become nested editable Figma Frames.
+        // 의미 있는 컨테이너를 편집 가능한 Figma 프레임으로 중첩합니다.
         let currentParent = parentId;
         const isFrame = SEMANTIC.has(element.tagName) || forceFrame;
         const bg = includeBackground ? backgroundPaint(style) : null;
@@ -1016,8 +982,7 @@
           const src = element.currentSrc || element.getAttribute('src') || '';
           layers.push({type:'IMAGE',name,parentId:currentParent,...box,src});
         }
-        // The full inline flow is one Figma TextNode with character-range styles.
-        // Descendant spans are marked consumed to avoid a duplicate text layer.
+        // 인라인 흐름을 글자 범위별 스타일이 있는 레이어 하나로 통합하고 하위 요소의 중복 생성을 막습니다.
         if (!consumedInline.has(element) && inlineTextCandidate(element)) {
           const rich = collectInlineText(element);
           if (rich && rich.width>0 && rich.height>0) {
@@ -1030,10 +995,8 @@
         visitChildren(element,currentParent);
       };
       visitChildren(document.body,null);
-      // Bottom-up frame sizing. Only direct child layers are counted; a nested
-      // frame contributes ONCE, so its descendants don't inflate the parent.
-      // Vertical siblings in the same row are merged, not naively summed.
-      // This equals a sum of stacked layer heights plus their genuine spacing.
+      // 프레임 높이 계산
+      // 바로 아래 레이어만 계산하고 같은 줄의 요소는 겹치는 범위를 합칩니다.
       const childMap = new Map();
       for (const layer of layers) {
         if (!layer.parentId) continue;
@@ -1046,8 +1009,7 @@
         const intervals = children.map(item=>[item.y,item.y+item.height])
           .filter(pair=>Number.isFinite(pair[0]) && Number.isFinite(pair[1]) && pair[1]>pair[0])
           .sort((a,b)=>a[0]-b[0]);
-        // Merge overlapping occupied rows; this prevents a 3-column grid from
-        // becoming 3x taller merely because it contains 3 cards per row.
+        // 겹치는 행 범위를 합쳐 가로로 나란한 카드의 높이가 중복되지 않게 합니다.
         const rows=[];
         for (const interval of intervals) {
           const previous=rows[rows.length-1];
@@ -1059,25 +1021,24 @@
         if (rows.length) {
           const first = rows[0][0];
           const last = rows[rows.length - 1][1];
-          // Calculate the union of actual content rows: side-by-side cards
-          // share one row, while vertical gaps and CSS padding are preserved.
+          // 같은 줄은 하나의 범위로 계산하고 세로 간격과 CSS 여백은 유지합니다.
           const initialOffset = Math.max(topPad, Math.max(0, first - frame.y));
           frame.height = Math.max(1, Math.ceil(initialOffset + (last - first) + bottomPad));
         } else {
-          // A hero section can intentionally consist of a CSS background only.
+          // 배경만 있는 영역도 화면의 일부로 유지할 수 있습니다.
           frame.height = (frame.fill || frame.gradient || frame.imageSrc)
             ? Math.max(1, Math.ceil(frame.height))
             : Math.max(1, Math.ceil(topPad + bottomPad));
         }
-        // Background rectangles inside frame must match computed frame height.
+        // 배경 사각형의 높이를 계산된 프레임 높이에 맞춥니다.
         for (const layer of (childMap.get(frame.id)||[])) {
           if (layer.type==='RECTANGLE' && / background$/.test(layer.name) &&
               Math.abs(layer.y-frame.y)<2) layer.height=frame.height;
         }
       }
-      // Import one finite slice and continue from the exact end on next click.
+      // 다음 삽입은 직전 구간이 끝난 위치에서 시작합니다.
       const start = Math.max(0, Math.min(totalHeight, Math.floor(fromY)));
-      // Prefer a semantic section boundary to avoid splitting a section halfway.
+      // 영역 중간이 잘리지 않도록 가능한 경우 섹션 경계에서 구간을 나눕니다.
       const hardEnd = Math.min(totalHeight, start + Math.max(500, Math.min(6000, maxChunkHeight)));
       const boundaries = layers.filter(item => item.type === 'FRAME' &&
         ['section','header','footer','article'].includes(item.tag))
@@ -1122,8 +1083,8 @@
         parent.postMessage({type: 'DOM_ERROR', requestId, error: String(error), renderId:window.__htfRenderId}, '*');
       }
     });
-    // Observe dynamic text/images and JavaScript-inserted sections. Re-measure
-    // immediately before importing, so delayed content is captured too.
+    // 동적 콘텐츠 재측정
+    // 텍스트나 이미지가 추가되면 확인하고 삽입 직전에 다시 측정합니다.
     let lastDomMutation = Date.now();
     new MutationObserver(() => { lastDomMutation = Date.now(); scheduleHeight(); }).observe(document.body,
       {childList:true, subtree:true, characterData:true, attributes:true});
@@ -1137,8 +1098,7 @@
     window.addEventListener('resize', scheduleHeight);
     reportHeight();
     reportStructure();
-    // Dynamic JSON tables often render only after DOMContentLoaded + fetch.
-    // Wait for the last HTTP response and DOM mutation before confirming ready.
+    // JSON 요청과 DOM 변경이 끝난 뒤 준비 상태를 알립니다.
     const hydrationStarted = Date.now();
     let sentReady = false;
     const confirmHydration = () => {
@@ -1147,9 +1107,7 @@
       const recent = Math.max(lastDomMutation, window.__htfLastFetchChange || 0);
       const pending = window.__htfPendingFetch || 0;
       const ready = document.readyState === 'complete';
-      // Never deadlock behind an unreachable script, continuous DOM animation,
-      // or a JSON request that never resolves. After 8 seconds allow inspection
-      // of the best available DOM and explicitly flag its partial status.
+      // 8초가 지나도 준비가 끝나지 않으면 현재 화면을 보여주고 부분 결과임을 알립니다.
       if ((elapsed < 8000 && (!ready || pending > 0 || Date.now() - recent < 500))) {
         setTimeout(confirmHydration, 120);
         return;
@@ -1169,9 +1127,8 @@
       height: measuredHeight
     };
   }
-  // Scripts loaded from Link run inside the sandboxed renderer, never the
-  // plugin's Main thread. The proxy only relays text/JSON HTTP(S) requests.
-  // Opaque-origin srcdoc cannot fetch relative JSON without this relay.
+  // 원격 데이터 요청 중계
+  // 링크의 스크립트는 격리된 미리보기에서 실행하고 HTTP(S) 텍스트·JSON 응답만 전달합니다.
   function sandboxFetchBridge() {
     const base = window.__htfBaseUrl || 'https://example.invalid/';
     const requests = new Map();
@@ -1210,7 +1167,7 @@
         parent.postMessage({type:'HTF_FETCH',id,url:resolved,renderId:window.__htfRenderId}, '*');
       });
     };
-    // Thin XHR compatibility for older jQuery/ajax JSON tables.
+    // 기존 jQuery의 JSON 요청을 위한 최소한의 XHR 호환 처리입니다.
     class RelayXHR extends EventTarget {
       constructor() { super(); this.readyState=0; this.status=0; this.responseText=''; this.response=null; this.responseType=''; this.timeout=0; this.withCredentials=false; this.upload=new EventTarget(); this._headers={}; }
       open(method,url,async=true) { this._method=method; this._url=url; this._async=async; this.readyState=1; this._fire('readystatechange'); }
@@ -1252,7 +1209,7 @@
 
   function previewDocument() {
     const {width} = size();
-    // No literal script-closing sequence in the parent inline script source.
+    // 부모 문서의 인라인 스크립트가 중간에 닫히지 않도록 종료 문자열을 분리합니다.
     const endScript = '<' + '/script>';
     let structuredData = {};
     if (code.json.trim()) {
@@ -1262,8 +1219,7 @@
     const jsonLiteral = JSON.stringify(structuredData).replace(/</g, '\\u003c');
     const globals = 'window.pageData=' + jsonLiteral + ';window.jsonData=window.pageData;';
     const sourceHtml = resolveAssetsInHtml(code.html);
-    // Preserve inert <script type="application/json"> data queried by page JS.
-    // Remote executable scripts were extracted before this stage.
+    // 페이지에서 읽는 JSON은 유지하고 실행용 원격 스크립트는 별도로 처리합니다.
     const safeHtml = sourceHtml.replace(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi,
       (whole, attrs) => /type\s*=\s*["'](?:application\/json|application\/ld\+json)["']/i.test(attrs) ? whole : '');
     const bridgeBootstrap = 'window.__htfRenderId=' + JSON.stringify(renderToken) +
@@ -1277,15 +1233,14 @@
       '.bg-clip-text{-webkit-background-clip:text;background-clip:text}.text-transparent{color:transparent;-webkit-text-fill-color:transparent}' + resolveCssAssets(code.css) +
       '</style><script>' + globals + endScript +
       '<script>' + bridgeBootstrap + endScript + '</head><body>' + safeHtml +
-      // Start the collector BEFORE third-party scripts: blocking script downloads
-      // must not prevent readiness or cause a frozen render-review button.
+      // 원격 스크립트 다운로드가 지연돼도 측정을 시작할 수 있도록 측정 코드를 먼저 실행합니다.
       '<script>(' + collector.toString() + ')();' + endScript +
       linkScriptMarkup() +
       '<script>' + (code.js.trim() ? htmlSafeScript(code.js) : '') + endScript +
       '</body></html>';
   }
   function render(options = {}) {
-    // Preserve approval only for the same source after a successful chunk import.
+    // 같은 소스의 다음 구간을 삽입할 때만 이전 확인 상태를 유지합니다.
     reviewConfirmed = !!options.keepApproval && reviewConfirmed;
     reviewWhenReady = false;
     renderBooted = false;
@@ -1308,7 +1263,7 @@
     previewReady = false;
     updateChunkUI();
     preview.srcdoc = previewDocument();
-    // A failing third-party script must not leave the UI waiting forever.
+    // 외부 스크립트에 오류가 나도 화면을 무기한 기다리지 않도록 합니다.
     renderWarningTimer = setTimeout(() => {
       if (renderToken !== currentRender || previewReady) return;
       preview.contentWindow?.postMessage({type:'RENDER_PROBE',renderId:currentRender},'*');
@@ -1328,7 +1283,7 @@
       $('statusText').textContent = '렌더링 오류';
     }, 16000);
     preview.style.width = width + 'px';
-    preview.style.height = '900px'; // fixed measurement viewport, independent of document height
+    preview.style.height = '900px'; // 문서 높이와 관계없이 측정 화면을 고정합니다.
     updatePreviewScale();
 
     $('statusText').textContent = '문서 분석 중...';
@@ -1344,7 +1299,7 @@
     $('sourcePanel').setAttribute('aria-labelledby', selectedTab.id);
     $('filename').textContent = tab === 'html' ? 'index.html' : tab === 'css' ? 'style.css' : tab === 'js' ? 'script.js' : 'data.json';
     editor.setAttribute('aria-label', tab.toUpperCase() + ' 코드 입력');
-    // Tab navigation is not a source change; keep the render and approval intact.
+    // 입력 탭만 바꿀 때는 현재 미리보기와 확인 상태를 유지합니다.
   });
   editor.addEventListener('input', () => { code[active] = editor.value; restartPagination(); render(); });
   [widthInput, includeBg].forEach(input => input.addEventListener('change', () => {restartPagination();render();}));
@@ -1375,8 +1330,7 @@
         if (/^https?:\/\//i.test(value || '')) urls.add(value);
       }
     }
-    // Network access may be CORS-restricted. Figma's createImageAsync(URL)
-    // remains the fallback for PNG/JPEG/GIF URLs when fetch cannot read bytes.
+    // 교차 출처 제한으로 이미지를 읽지 못하면 Figma API로 주소에서 이미지를 불러옵니다.
     const mapping = new Map();
     const candidates = [...urls].slice(0,60);
     let cursor = 0;
@@ -1393,13 +1347,13 @@
           if (!blob.type.startsWith('image/') || blob.size>8*1024*1024) continue;
           const png=await readAsset(new File([blob],'download.png',{type:blob.type}));
           mapping.set(src,png);
-        } catch { /* Figma API fallback will try URL directly. */ }
+        } catch { /* Figma API에서 이미지 주소로 다시 시도합니다. */ }
       }
     }));
     let clipboardIndex=0;
     for (const item of payload.layers) {
       if (item.type==='IMAGE') {
-        // Clipboard images are a user-provided backup, not an OS paste command.
+        // 클립보드 이미지는 사용자가 직접 등록한 대체 이미지로 사용합니다.
         if (pastedImages[clipboardIndex]) item.fallbackSrc=pastedImages[clipboardIndex];
         clipboardIndex++;
         if (mapping.has(item.src)) item.src=mapping.get(item.src);
@@ -1434,7 +1388,7 @@
   });
   window.addEventListener('message', async event => {
     if (event.source === preview.contentWindow) {
-      // WindowProxy survives srcdoc navigations, so old events must be rejected.
+      // 이전 미리보기와 같은 창 객체를 쓰더라도 렌더링 세션이 다르면 메시지를 무시합니다.
       if (event.data && event.data.renderId !== undefined && event.data.renderId !== renderToken) return;
       if (event.data && event.data.type === 'RENDER_STARTED') {
         renderBooted = true;
@@ -1468,7 +1422,7 @@
           const filename = decodeURIComponent(resolved.pathname.split('/').pop() || '').toLowerCase();
           const localJson = localJsonAssets.get(filename);
           if (localJson !== undefined) {
-            JSON.parse(localJson); // fail visibly on malformed uploaded JSON
+            JSON.parse(localJson); // 잘못된 JSON은 사용자에게 오류로 알립니다.
             runtimeJsonLoaded++;
             target.postMessage({type:'HTF_FETCH_RESULT',id:msg.id,status:200,body:localJson,contentType:'application/json'},'*');
             $('statusText').textContent = '렌더링 · 업로드된 JSON '+runtimeJsonLoaded+'개 사용';
@@ -1508,8 +1462,7 @@
         const value = Math.max(1, Math.ceil(Number(event.data.height) || 1));
         measuredHeight = value;
         heightInput.value = String(value);
-        // Keep the iframe viewport height FIXED: resizing it to content height
-        // feeds percentage heights back into ResizeObserver indefinitely.
+        // 높이 비율이 반복 계산되지 않도록 측정 중 미리보기 높이를 고정합니다.
         updateChunkUI();
         updatePreviewScale();
         const width = size().width;
@@ -1614,7 +1567,7 @@
       $(tab.getAttribute('aria-controls')).hidden = !selected;
     });
   });
-  // A non-empty JS editor is executed automatically in the isolated preview iframe.
+  // 입력한 자바스크립트는 격리된 미리보기에서 자동 실행합니다.
   code.html='';code.css='';code.js='';code.json='';
   editor.value = '';
   editor.placeholder = placeholders.html;
