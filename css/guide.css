@@ -1,10 +1,14 @@
-/* Shared guide layout and motion. Theme and control tokens live in common.css. */
+/* 기본 레이아웃 */
 html { --guide-width: 880px; scroll-padding-top: calc(var(--contents-height, 96px) + 12px); }
 body { background: var(--subtle); color: var(--ink); font-size: 15px; line-height: 1.75; }
+
+/* 링크와 키보드 이동 */
 a { color: var(--action); }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; }
 .skip { position: fixed; top: 8px; left: 8px; z-index: 4; padding: 8px 16px; background: var(--surface); transform: translateY(-200%); }
 .skip:focus { transform: none; }
+
+/* 상단 탐색 */
 .topbar { border-bottom: 1px solid var(--line); background: var(--surface); }
 .topbar-inner, .layout { width: min(100% - 32px, var(--guide-width)); margin-inline: auto; }
 .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 56px; }
@@ -13,6 +17,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--action); outli
 .layout > .brand__mark { display: block; width: auto; height: 22px; margin: 22px auto 0; }
 .guide-contact { flex: none; display: inline-flex; align-items: center; color: var(--muted); font-size: 14px; font-weight: 400; text-decoration: none; }
 .brand { width: fit-content; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+
+/* 본문과 소개 */
 .layout { padding-block: clamp(24px, 6vw, 44px); }
 .guide-intro { text-align: left; }
 .eyebrow { margin: 0; color: var(--action); font-size: var(--text-size); font-weight: 700; }
@@ -21,6 +27,8 @@ h1 { margin: 10px 0; font-size: clamp(1.75rem, 5vw, 3.6rem); text-wrap: balance;
 h2 { display: flex; align-items: baseline; gap: var(--space-3); margin: 0 0 var(--space-4); font-size: clamp(1.35rem, 3vw, 2rem); }
 h3 { margin-block: 18px 6px; font-size: 1.15rem; }
 .guide-intro p:last-child { max-width: 56ch; margin-bottom: 0; color: var(--muted); }
+
+/* 목차 */
 .contents-start { margin-top: 20px; }
 .contents { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: var(--space-2); padding-block: var(--space-2); border-bottom: 1px solid var(--line); background: var(--subtle); }
 .contents a { min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--surface); color: var(--action); text-decoration: none; font-weight: 650; transition: background-color var(--motion-fast); }
@@ -28,6 +36,8 @@ h3 { margin-block: 18px 6px; font-size: 1.15rem; }
 .contents a:hover { background: var(--accent-soft); }
 .guide-contact:hover { color: var(--action); text-decoration: none; }
 .guide-contact-group { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* 가이드 섹션 */
 .guide-section { margin-block: var(--space-4); padding: clamp(16px, 4vw, 32px); border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); }
 .guide-section:target { border-color: var(--accent); }
 .step-number { flex: none; color: var(--action); font-size: var(--text-size); font-variant-numeric: tabular-nums; }
@@ -52,6 +62,8 @@ kbd, code { font-family: ui-monospace; font-size: 12px; }
 kbd { padding: 2px 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--soft); }
 details { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
 summary { cursor: pointer; font-weight: 650; }
+
+/* 하단과 맨 위로 이동 */
 .guide-footer { padding: var(--space-3) 0; color: var(--muted); text-align: center; font-size: 13px; }
 .back-to-top {
   position: fixed;
@@ -69,11 +81,15 @@ summary { cursor: pointer; font-weight: 650; }
   font-size: 22px;
 }
 .back-to-top:is(:hover, :focus-visible) { background: var(--action-hover); }
+
+/* 등장 애니메이션 */
 @media (prefers-reduced-motion: no-preference) {
   .guide-intro { animation: guide-enter var(--motion-enter) var(--motion-ease) both; }
   .guide-section:first-of-type { animation: guide-enter var(--motion-enter) var(--motion-ease) 160ms both; }
 }
 @keyframes guide-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* 버전 히스토리 */
 .history-note { margin: 20px 0; padding: 12px 16px; border-inline-start: 3px solid var(--action); border-radius: var(--control-radius); background: var(--accent-soft); color: var(--muted); font-size: 13px; }
 .history-version { margin-block: 20px; }
 .history-version__heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
